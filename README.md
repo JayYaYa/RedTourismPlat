@@ -30,7 +30,7 @@
   2. 把系统内部的核心业务流程（如登录、闯关判分、错题复盘、后台管理）和数据存放位置画成“顶层”和“一层”两张数据流图；
   3. 编写配套的图解说明，方便大家快速看懂数据是怎么在系统里流转的。
 - **相关文件地址**：
-  - [开发文档/数据库设计/数据流图.drawio](开发文档/数据库设计/数据流图.drawio)
+  - [开发文档/数据库设计/数据流图.drawio](开发文档/数据库设计/数据流图.drawio)（[在线浏览](https://viewer.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FJayYaYa%2FRedTourismPlat%2Fmain%2F%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3%2F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1%2F%E6%95%B0%E6%8D%AE%E6%B5%81%E5%9B%BE.drawio)）
   - [开发文档/数据库设计/数据流图图解指南.md](开发文档/数据库设计/数据流图图解指南.md)
 
 ### 2. 成员 B — 概念设计（E-R 图）
@@ -39,7 +39,7 @@
   2. 理清对象之间的联系（比如一个时期包含多部剧本、一个节点对应多份素材），并用虚线标出“游客”与“注册用户”共用的学习记录；
   3. 画出完整的全库 E-R 总图和 3 张分模块详图，并编写图解指南。
 - **相关文件地址**：
-  - [开发文档/数据库设计/ER图.drawio](开发文档/数据库设计/ER图.drawio)
+  - [开发文档/数据库设计/ER图.drawio](开发文档/数据库设计/ER图.drawio)（[在线浏览](https://viewer.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FJayYaYa%2FRedTourismPlat%2Fmain%2F%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3%2F%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1%2FER%E5%9B%BE.drawio)）
   - [开发文档/数据库设计/ER图图解指南.md](开发文档/数据库设计/ER图图解指南.md)
 
 ### 3. 成员 C — 逻辑与物理设计
