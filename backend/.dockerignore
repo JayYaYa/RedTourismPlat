@@ -1,0 +1,17 @@
+# 严禁将本地敏感环境变量文件打入镜像
+.env
+.env.*
+!.env.example
+
+# 排除源码与临时构建文件，仅保留打包产物
+src/
+.mvn/
+target/*.original
+target/classes/
+target/generated-sources/
+target/maven-status/
+target/maven-archiver/
+target/test-classes/
+*.log
+.idea/
+*.iml

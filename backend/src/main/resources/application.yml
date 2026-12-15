@@ -1,0 +1,80 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: red-story-platform
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/redstoriesdata?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 10000
+  data:
+    redis:
+      host: ${REDIS_HOST:192.168.88.130}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 5000ms
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd'T'HH:mm:ssXXX
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.jayyaya.redstoryplatform.module.**.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: assign_id
+
+app:
+  jwt:
+    # 生产与本地运行请通过环境变量 JWT_SECRET 注入（至少 32 位随机字符串）
+    secret: ${JWT_SECRET:}
+    access-expire-seconds: 1800
+    refresh-expire-seconds: 604800
+  oss:
+    endpoint: ${OSS_ENDPOINT:}
+    bucket: ${OSS_BUCKET:}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    domain: ${OSS_DOMAIN:}
+  sms:
+    mock-enabled: ${SMS_MOCK_ENABLED:false}
+    mock-code: ${SMS_MOCK_CODE:123456}
+    endpoint: ${SMS_ENDPOINT:dypnsapi.aliyuncs.com}
+    access-key-id: ${SMS_ACCESS_KEY_ID:${OSS_ACCESS_KEY_ID:}}
+    access-key-secret: ${SMS_ACCESS_KEY_SECRET:${OSS_ACCESS_KEY_SECRET:}}
+    sign-name: ${SMS_SIGN_NAME:}
+    template-code: ${SMS_TEMPLATE_CODE:}
+    scheme-name: ${SMS_SCHEME_NAME:}
+    valid-seconds: 300
+    cooldown-seconds: 60
+    daily-limit: 10
+  captcha:
+    enabled: ${CAPTCHA_ENABLED:false}
+    mock-enabled: ${CAPTCHA_MOCK_ENABLED:false}
+    scheme-code: ${CAPTCHA_SCHEME_CODE:FG000000009809790007}
+    app-id: ${CAPTCHA_APP_ID:}
+    app-key: ${CAPTCHA_APP_KEY:}
+    validate-url: ${CAPTCHA_VALIDATE_URL:https://captcha.alicaptcha.com/validate}
+    sdk-url: ${CAPTCHA_SDK_URL:/sdk/ct4.js}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
+logging:
+  level:
+    com.jayyaya.redstoryplatform: info

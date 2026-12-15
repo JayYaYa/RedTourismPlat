@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-0: #090e0c;
+  --ink-1: #0e1512;
+  --ink-2: #141d19;
+  --ink-3: #1b2721;
+  --ink-4: #24342c;
+  --ink-line: rgba(231, 224, 208, 0.14);
+  --ink-line-strong: rgba(231, 224, 208, 0.26);
+
+  --paper: #e9e1d0;
+  --paper-hi: #f3ecdf;
+  --paper-lo: #ddd3bf;
+  --paper-ink: #20261f;
+  --paper-muted: #58564a;
+  --paper-line: rgba(32, 38, 31, 0.18);
+  --paper-line-strong: rgba(32, 38, 31, 0.34);
+
+  --red: #b23a2c;
+  --red-deep: #87271d;
+  --red-bright: #c84b38;
+  --brass: #b39458;
+  --brass-bright: #d8b878;
+  --jade: #7f9a89;
+  --jade-deep: #425d4f;
+  --cream: #f1e9db;
+
+  --text: #e7e0d0;
+  --text-muted: #a9a395;
+  --text-faint: #8e8b7d;
+}
+
+@layer components {
+  .archive-card {
+    @apply bg-ink-2 border border-[#e7e0d0]/15 rounded-lg;
+  }
+
+  .paper-card {
+    @apply bg-paper text-paper-ink border border-paper-ink/20 rounded-lg shadow-md;
+  }
+
+  .seal-badge {
+    @apply inline-flex items-center justify-center px-2 py-0.5 text-xs font-mono tracking-wider border border-cinnabar text-cinnabar bg-cinnabar/10 rounded-sm;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-brass;
+  }
+}
+
+/* 自定义滚动条（低对比档案风） */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(231, 224, 208, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 224, 208, 0.32);
+}

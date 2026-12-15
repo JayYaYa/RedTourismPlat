@@ -1,0 +1,31 @@
+# 编译产物与依赖
+target/
+node_modules/
+dist/
+*.log
+
+# 环境变量与本地配置
+.env
+.env.*
+!.env.example
+application-local.yml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# 大体积本地素材（已托管至阿里云 OSS）
+media_assets/
+media_assets_processed/
+
+# 密钥证书与临时交接文档
+*.key
+*.pem
+*.p12
+*.jks
+redtourism-handoff-*.md
+CLAUDE.md
