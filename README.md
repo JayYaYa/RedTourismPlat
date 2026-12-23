@@ -14,30 +14,7 @@
 
 本项目采用前后端分离的分层架构，通过 Nginx 统一接入并分发静态资源与后端 API，后端基于 Java 21 虚拟线程与 Spring Boot 3.x 构建，结合 MySQL、Redis 及阿里云云服务支撑双轨学习与后台编排业务：
 
-```mermaid
-flowchart TB
-    Client["用户端<br/>H5 学习端  |  PC 管理端"]
-    Nginx["Nginx 网关<br/>静态托管 & /api 反向代理"]
-
-    subgraph Backend["Spring Boot 后端服务（Java 21）"]
-        direction LR
-        Security["安全与鉴权<br/>双轨认证 / 限流 / 审计"]
-        Core["核心业务引擎<br/>剧本状态机 / 判分 / 档案 / 后台编排"]
-    end
-
-    subgraph Data["数据与云服务"]
-        direction LR
-        MySQL[("MySQL 8.0<br/>核心业务库")]
-        Redis[("Redis 8.0<br/>缓存 / 排行榜 / 锁")]
-        Aliyun["阿里云服务<br/>OSS 存储 / 短信 & 图形验证"]
-    end
-
-    Client -->|"HTTPS / HTTP"| Nginx
-    Nginx --> Security --> Core
-    Core --> MySQL
-    Core --> Redis
-    Core --> Aliyun
-```
+![红色故事沉浸式答题闯关平台系统架构图](开发文档/项目架构图.png)
 
 ### 架构核心设计说明
 - **统一入口与前后端分离**：手机学习端与电脑管理端的所有访问先经过 Nginx 网关，网页界面等静态资源由 Nginx 直接返回，涉及登录、答题、管理等业务请求则转发给后端服务处理。
