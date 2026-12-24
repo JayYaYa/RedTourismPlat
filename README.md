@@ -34,6 +34,8 @@
 | **成员 D** | 数据初始化与前后端 | 完成内容导入、接口文档设计、前后端开发及单元测试，并根据测试反馈修复安全问题。 | [成员D_数据初始化与前后端开发指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98D_%E6%95%B0%E6%8D%AE%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%89%8D%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.md) |
 | **成员 E** | 项目部署与渗透测试 | 负责将做好的项目部署上线，开展渗透测试排查安全问题并反馈给成员 D 改进。 | [成员E_项目部署与渗透测试指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98E_%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E6%8C%87%E5%8D%97.md) |
 
+> **全员必看（应对随机抽查与全局介绍）**：[全员通用答辩速记（完整数据库设计过程）](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E5%85%A8%E5%91%98%E9%80%9A%E7%94%A8%E7%AD%94%E8%BE%A9%E9%80%9F%E8%AE%B0.md)
+
 ---
 
 ## 四、安全核心代码
