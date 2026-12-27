@@ -70,6 +70,25 @@ const request = axios.create({
 
 let isRefreshing = false
 let refreshSubscribers = []
+let guestRefreshPromise = null
+
+async function ensureFreshGuestSession() {
+  if (guestRefreshPromise) return guestRefreshPromise
+  guestRefreshPromise = (async () => {
+    const newToken = rotateGuestToken()
+    const res = await axios.post('/api/guest/session', null, {
+      headers: { 'X-Guest-Token': newToken },
+      timeout: 15000
+    })
+    if (res.data?.code !== 0) {
+      throw new Error(res.data?.message || '游客会话初始化失败')
+    }
+    return newToken
+  })().finally(() => {
+    guestRefreshPromise = null
+  })
+  return guestRefreshPromise
+}
 
 function subscribeTokenRefresh(cb) {
   refreshSubscribers.push(cb)
@@ -113,7 +132,7 @@ request.interceptors.request.use(
 )
 
 request.interceptors.response.use(
-  (response) => {
+  async (response) => {
     const res = response.data
     // 兼容二进制流下载
     if (response.config.responseType === 'blob') {
@@ -122,6 +141,20 @@ request.interceptors.response.use(
     if (res && typeof res.code === 'number') {
       if (res.code === 0) {
         return res.data
+      }
+      // 游客态下若遇游客凭证无效(10005)或已归档(10006)，自动轮换并重建游客会话后无感重试一次
+      const isGuestError = res.code === 10005 || res.code === 10006
+      const reqUrl = response.config?.url || ''
+      if (isGuestError && !getAccessToken() && !response.config?._guestRetry && !reqUrl.includes('/guest/merge')) {
+        try {
+          response.config._guestRetry = true
+          const newGuestToken = await ensureFreshGuestSession()
+          response.config.headers = response.config.headers || {}
+          response.config.headers['X-Guest-Token'] = newGuestToken
+          return request(response.config)
+        } catch {
+          // 重建失败则继续按原业务错误抛出
+        }
       }
       const err = new Error(res.message || '请求失败')
       err.code = res.code

@@ -9,6 +9,9 @@ export const useUserStore = defineStore('user', () => {
   const initialized = ref(false)
   const mergeReport = ref(null)
   const hasToken = ref(Boolean(getAccessToken()))
+  const captchaConfig = ref(null)
+  let initPromise = null
+  let captchaPromise = null
 
   const isAuthenticated = computed(() => Boolean(hasToken.value && profile.value))
   const isAdmin = computed(() => profile.value?.role === 'ROLE_ADMIN')
@@ -26,24 +29,44 @@ export const useUserStore = defineStore('user', () => {
 
   async function initIdentity() {
     if (initialized.value) return
-    getOrCreateGuestToken()
-    const token = getAccessToken()
-    if (token) {
-      try {
-        profile.value = await authApi.getProfile()
-        initialized.value = true
-        return
-      } catch {
-        resetAuthTokens()
-        profile.value = null
+    if (initPromise) return initPromise
+    initPromise = (async () => {
+      getOrCreateGuestToken()
+      const token = getAccessToken()
+      if (token) {
+        try {
+          profile.value = await authApi.getProfile()
+          initialized.value = true
+          return
+        } catch {
+          resetAuthTokens()
+          profile.value = null
+        }
       }
-    }
+      try {
+        guestSession.value = await authApi.initGuestSession()
+      } catch {
+        // 游客会话初始化失败时保留本地 UUID 容错
+      }
+      initialized.value = true
+    })()
     try {
-      guestSession.value = await authApi.initGuestSession()
-    } catch {
-      // 游客会话初始化失败时保留本地 UUID 容错
+      await initPromise
+    } finally {
+      initPromise = null
     }
-    initialized.value = true
+  }
+
+  async function getCaptchaConfig() {
+    if (captchaConfig.value) return captchaConfig.value
+    if (captchaPromise) return captchaPromise
+    captchaPromise = authApi.getCaptchaConfig().then((cfg) => {
+      if (cfg) captchaConfig.value = cfg
+      return cfg
+    }).finally(() => {
+      captchaPromise = null
+    })
+    return captchaPromise
   }
 
   async function fetchProfile() {
@@ -58,6 +81,8 @@ export const useUserStore = defineStore('user', () => {
     try {
       const report = await authApi.mergeGuestAssets()
       mergeReport.value = report
+      // 合并后旧游客凭证已在服务端归档，主动轮换避免后续退出或过期时残留失效凭证
+      rotateGuestToken()
       return report
     } catch {
       return null
@@ -119,6 +144,7 @@ export const useUserStore = defineStore('user', () => {
     isAdmin,
     isGuest,
     initIdentity,
+    getCaptchaConfig,
     fetchProfile,
     login,
     register,

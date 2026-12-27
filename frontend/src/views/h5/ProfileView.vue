@@ -269,7 +269,7 @@ const phoneForm = reactive({ phone: '', code: '' })
 
 onMounted(async () => {
   try {
-    const cfg = await authApi.getCaptchaConfig()
+    const cfg = await userStore.getCaptchaConfig()
     if (cfg) captchaConfig.value = cfg
   } catch {
     // ignore

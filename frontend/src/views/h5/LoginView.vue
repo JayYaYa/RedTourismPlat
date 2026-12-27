@@ -484,7 +484,7 @@ async function handleSubmit() {
 
 onMounted(async () => {
   try {
-    const cfg = await authApi.getCaptchaConfig()
+    const cfg = await userStore.getCaptchaConfig()
     if (cfg) {
       captchaConfig.value = cfg
     }

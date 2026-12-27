@@ -87,12 +87,23 @@
       <main v-else-if="stage === 'playing' && node" class="flex-1 flex flex-col justify-between p-4 gap-4">
         <!-- 场景画面与立绘舞台 -->
         <div class="relative rounded-lg overflow-hidden border border-[#e7e0d0]/15 bg-ink-0 min-h-[220px] flex items-center justify-center">
-          <img
-            v-if="bgMedia"
-            :src="bgMedia"
-            alt="历史场景"
-            class="w-full h-56 object-cover opacity-85"
-          />
+          <template v-if="bgMedia">
+            <div
+              v-if="!bgLoaded"
+              class="absolute inset-0 flex flex-col items-center justify-center text-[#8e8b7d] bg-gradient-to-b from-ink-2 to-ink-0"
+            >
+              <Compass class="w-7 h-7 opacity-40 mb-1.5 animate-pulse" />
+              <span class="font-mono text-[11px]">场景绘制中...</span>
+            </div>
+            <img
+              :src="bgMedia"
+              alt="历史场景"
+              class="w-full h-56 object-cover transition-opacity duration-300"
+              :class="bgLoaded ? 'opacity-85' : 'opacity-0'"
+              @load="bgLoaded = true"
+              @error="bgLoaded = true"
+            />
+          </template>
           <div v-else class="h-56 w-full flex flex-col items-center justify-center text-[#8e8b7d] bg-gradient-to-b from-ink-2 to-ink-0">
             <Compass class="w-8 h-8 opacity-40 mb-2" />
             <span class="font-mono text-xs">{{ node.nodeType }} · STAGE</span>
@@ -358,6 +369,7 @@ const userStore = useUserStore()
 const scriptId = computed(() => String(route.params.scriptId))
 const stage = ref('briefing') // briefing | playing | ending
 const showPoster = ref(false)
+const bgLoaded = ref(false)
 let bgmAudio = null
 
 const node = computed(() => playStore.currentNode)
@@ -367,6 +379,12 @@ const bgMedia = computed(() => node.value?.media?.find((m) => m.slot === 'BG')?.
 const leftCharMedia = computed(() => node.value?.media?.find((m) => m.slot === 'LEFT_CHAR')?.url || '')
 const rightCharMedia = computed(() => node.value?.media?.find((m) => m.slot === 'RIGHT_CHAR')?.url || '')
 const bgmMedia = computed(() => node.value?.media?.find((m) => m.slot === 'BGM')?.url || '')
+
+watch(bgMedia, (newUrl, oldUrl) => {
+  if (newUrl !== oldUrl) {
+    bgLoaded.value = false
+  }
+})
 
 watch([bgmMedia, () => prefs.muted], ([url, muted]) => {
   if (bgmAudio) {
