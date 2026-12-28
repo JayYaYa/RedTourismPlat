@@ -28,11 +28,11 @@
 
 | 成员 | 负责环节 | 核心工作 | 成员指南 |
 | :--- | :--- | :--- | :--- |
-| **成员 A** | 数据流分析（DFD） | 梳理系统业务边界与数据流向，绘制 0 层与 1 层数据流图（DFD）及说明文档。 | [成员A_数据流分析指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98A_%E6%95%B0%E6%8D%AE%E6%B5%81%E5%88%86%E6%9E%90%E6%8C%87%E5%8D%97.md) |
-| **成员 B** | 概念设计（E-R 图） | 抽象 16 个核心实体、固有属性与联系，绘制标准陈氏 E-R 总图及分域详图。 | [成员B_概念设计指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98B_%E6%A6%82%E5%BF%B5%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md) |
-| **成员 C** | 逻辑与物理设计 | 推导 17 个关系模式并完成范式判定；设计表结构与索引，编写 `schema.sql` 并完成 MySQL 建库。 | [成员C_逻辑与物理设计指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98C_%E9%80%BB%E8%BE%91%E4%B8%8E%E7%89%A9%E7%90%86%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md) |
-| **成员 D** | 数据初始化与前后端 | 完成内容导入、接口文档设计、前后端开发及单元测试，并根据测试反馈修复安全问题。 | [成员D_数据初始化与前后端开发指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98D_%E6%95%B0%E6%8D%AE%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%89%8D%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.md) |
-| **成员 E** | 项目部署与渗透测试 | 负责将做好的项目部署上线，开展渗透测试排查安全问题并反馈给成员 D 改进。 | [成员E_项目部署与渗透测试指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98E_%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E6%8C%87%E5%8D%97.md) |
+| **彭德顺（成员 A）** | 数据流分析（DFD） | 梳理系统业务边界与数据流向，绘制 0 层与 1 层数据流图（DFD）及说明文档。 | [成员A_数据流分析指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98A_%E6%95%B0%E6%8D%AE%E6%B5%81%E5%88%86%E6%9E%90%E6%8C%87%E5%8D%97.md) |
+| **罗一航（成员 B）** | 概念设计（E-R 图） | 抽象 16 个核心实体、固有属性与联系，绘制标准陈氏 E-R 总图及分域详图。 | [成员B_概念设计指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98B_%E6%A6%82%E5%BF%B5%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md) |
+| **刘杰（成员 C）** | 逻辑与物理设计 | 推导 17 个关系模式并完成范式判定；设计表结构与索引，编写 `schema.sql` 并完成 MySQL 建库。 | [成员C_逻辑与物理设计指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98C_%E9%80%BB%E8%BE%91%E4%B8%8E%E7%89%A9%E7%90%86%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md) |
+| **唐绍波（成员 D）** | 数据初始化与前后端 | 完成内容导入、接口文档设计、前后端开发及单元测试，并根据测试反馈修复安全问题。 | [成员D_数据初始化与前后端开发指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98D_%E6%95%B0%E6%8D%AE%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%89%8D%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97.md) |
+| **田广（成员 E）** | 项目部署与渗透测试 | 负责将做好的项目部署上线，开展渗透测试排查安全问题并反馈给成员 D 改进。 | [成员E_项目部署与渗透测试指南](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E6%88%90%E5%91%98E_%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E6%8C%87%E5%8D%97.md) |
 
 > **全员必看（应对随机抽查与全局介绍）**：[全员通用答辩速记（完整数据库设计过程）](https://github.com/JayYaYa/RedTourismPlat/blob/main/%E9%A1%B9%E7%9B%AE%E6%8C%87%E5%8D%97/%E5%85%A8%E5%91%98%E9%80%9A%E7%94%A8%E7%AD%94%E8%BE%A9%E9%80%9F%E8%AE%B0.md)
 
